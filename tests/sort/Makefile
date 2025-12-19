@@ -6,7 +6,7 @@ TOOLS = ../../tools
 
 sort.com: sort.plm
 	plm80c sort.plm
-	linkc $(TOOLS)/mcd.obj,sort.obj,$(TOOLS)/plm80.lib to sort.mod
+	linkc $(TOOLS)/mcd.omf,sort.obj,$(TOOLS)/plm80.lib to sort.mod
 	locate_c sort.mod to sort.loc 'code(0100h)' 'stacksize(020h)'
 	objhex_c sort.loc to sort.hex
 	objcopy --input-target=ihex --output-target=binary sort.hex sort.com

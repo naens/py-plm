@@ -9,7 +9,7 @@ TOOLS = ../../tools
 	plm80c $^
 
 primes.com: primes.obj tools.obj
-	linkc $(TOOLS)/mcd.obj,primes.obj,tools.obj,$(TOOLS)/plm80.lib to primes.mod
+	linkc $(TOOLS)/mcd.omf,primes.obj,tools.obj,$(TOOLS)/plm80.lib to primes.mod
 	locate_c primes.mod to primes.loc 'code(0100h)' 'stacksize(020h)'
 	objhex_c primes.loc to primes.hex
 	objcopy --input-target=ihex --output-target=binary primes.hex primes.com
