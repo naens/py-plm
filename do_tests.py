@@ -9,13 +9,15 @@ sort_tests = [ '', 'a', 'ab', 'ba', 'aa', 'aab', 'baa', 'bab', 'aba', 'abc', 'cb
 heap_tests = [ [], [0], [1,1], [1,2], [2,1], [0,0], [1,2,3], [3,2,1], [3,1,2],
     [1,2,3,4], [4,3,2,1], [4,2,1,3], [1,4,2,3], [1,2,3,4,5], [5,3,2,2,1] ]
 primes_tests = ['']
+labels_tests = ['']
 
 programs = {'hello': hello_tests,
             'fib': fib_tests,
             'palin': palin_tests,
             'sort': sort_tests,
             'heap': heap_tests,
-            'primes': primes_tests}
+            'primes': primes_tests,
+            'labels': labels_tests}
 
 for (program, tests) in programs.items():
     print(f'program: {program}')
