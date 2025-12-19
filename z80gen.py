@@ -79,16 +79,25 @@ def emit_module_end(name, is_main):
         lines.append('	halt')
     return lines
 
-def emit_jump_label(handle):
-    lines = cseg()
-    label = handle_dict.setdefault(handle, make_label("lbl"))
-    return lines + [f'	jp	{label}']
-
 def emit_label(handle):
     lines = cseg()
     label = handle_dict.setdefault(handle, make_label("lbl"))
     return lines + [f'{label}:']
 
+def emit_jump_label(handle):
+    lines = cseg()
+    label = handle_dict.setdefault(handle, make_label("lbl"))
+    return lines + [f'	jp	{label}']
+
+def emit_named_label(name):
+    lines = cseg()
+    label = make_identifier(name)
+    return lines + [f'{label}:']
+
+def emit_jump_named_label(name):
+    lines = cseg()
+    label = make_identifier(name)
+    return lines + [f'	jp	{label}']
 
 def emit_extern(name):
 #    lines = dseg()

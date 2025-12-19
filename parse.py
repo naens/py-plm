@@ -33,7 +33,6 @@ class Gen(Interpreter):
         self.lines += res_lines
 
     def is_main(self, simple_do_block):
-#        simple_do_block = module.children[-1]
         for ch in simple_do_block.children[1:-1]:
             if ch.data != 'block_declarations':
                 return True
@@ -214,15 +213,28 @@ class Gen(Interpreter):
     def literal_element(self, node):
         pass
 
+    def do_labels(self, labels, attrib):
+        for label in labels:
+            self.add_symbol(label, None)
+            if 'public' in attrib:
+                self.do_code(z80gen.emit_public(self.get_asmname(label)))
+            elif 'external' in attrib:
+                self.do_code(z80gen.emit_extern(self.get_asmname(label)))
+            else:
+                self.do_code(z80gen.emit_comment(f'label: {label}'))
+
     def label_element(self, node):
-        pass
+        attrib = list(map(lambda x : x.value, node.children[2:]))
+        label = node.children[0].value
+        self.do_labels([label], attrib)
 
     def factored_variable_element(self, node):
         self.do_vars(node.children[0].children, node.children[1:])
 
     def factored_label_element(self, node):
-        pass
-
+        attrib = list(map(lambda x : x.value, node.children[2:]))
+        labels = list(map(lambda x : x.children[0].value, node.children[0].children))
+        self.do_labels(labels, attrib)
 
     # procedures
     def procedure_definition(self, node):
@@ -345,6 +357,19 @@ class Gen(Interpreter):
 
         # Phase 3: perform the assignment
         self.do_code(z80gen.emit_assignment(lhs_bits, rhs_bits))
+
+    def null_statement(self, node):
+        self.do_code(z80gen.emit_comment('null statement'))
+
+    def label_definition(self, node):
+        identifier = node.children[0].value
+        asmname = self.get_asmname(identifier)
+        self.do_code(z80gen.emit_named_label(asmname))
+
+    def goto_statement(self, node):
+        identifier = node.children[-1].value
+        asmname = self.get_asmname(identifier)
+        self.do_code(z80gen.emit_jump_named_label(asmname))
 
     def return_statement(self, node):
         typed = len(node.children[0].children[1:]) == 1
